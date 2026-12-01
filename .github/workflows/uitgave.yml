@@ -1,7 +1,9 @@
 name: uitgave
+# Een uitgave ontstaat vanzelf: staat er op main een versie waar nog geen uitgave van is, dan maakt deze stap hem.
+# De sites van klanten zetten een nieuwe uitgave er daarna zelf op.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
 permissions:
   contents: write
 jobs:
@@ -13,7 +15,18 @@ jobs:
         with:
           php-version: '8.3'
       - run: scripts/test.sh
-      - run: scripts/uitgave.sh uit
-      - run: gh release create "$GITHUB_REF_NAME" uit/hellogekko-koppeling.zip uit/hellowordpress.json --title "HelloWordPress ${GITHUB_REF_NAME#v}" --generate-notes
+      - name: Is er al een uitgave van deze versie
+        id: versie
+        run: |
+          versie="$(sed -n 's/^ \* Version: \([0-9.]*\)$/\1/p' hellogekko-koppeling/hellogekko-koppeling.php)"
+          echo "versie=$versie" >> "$GITHUB_OUTPUT"
+          if gh release view "v$versie" > /dev/null 2>&1; then echo "nieuw=nee" >> "$GITHUB_OUTPUT"; else echo "nieuw=ja" >> "$GITHUB_OUTPUT"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Uitgave maken
+        if: steps.versie.outputs.nieuw == 'ja'
+        run: |
+          scripts/uitgave.sh uit
+          gh release create "v${{ steps.versie.outputs.versie }}" uit/hellogekko-koppeling.zip uit/hellowordpress.json --target "$GITHUB_SHA" --title "HelloWordPress ${{ steps.versie.outputs.versie }}" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

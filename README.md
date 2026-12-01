@@ -29,7 +29,7 @@ scripts/test.sh
 
 Dat controleert elk PHP-bestand, draait de tests en bouwt een uitgave op proef. Er is alleen PHP en `zip` voor nodig.
 
-Een uitgave maken: hoog de versie op in `hellogekko-koppeling/hellogekko-koppeling.php` (twee plekken), zet het op `main`, en maak de tag `v<versie>`. De rest gaat vanzelf.
+Een uitgave maken: hoog de versie op in `hellogekko-koppeling/hellogekko-koppeling.php` (twee plekken) en zet het op `main`. GitHub maakt dan de uitgave, en de sites zetten hem er zelf op.
 
 ## Licentie
 
