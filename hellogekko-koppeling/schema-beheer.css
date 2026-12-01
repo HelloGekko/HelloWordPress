@@ -1,0 +1,44 @@
+/* Het scherm 'Gegevens voor Google' van HelloGekko Koppeling. De gewone stijl van WordPress, met een paar eigen blokken. */
+.hellogekko .hg-intro { max-width: 760px; font-size: 14px; }
+.hellogekko .hg-zacht { color: #646970; }
+.hellogekko .hg-rood { color: #b32d2e; }
+.hellogekko .hg-tabel td { vertical-align: middle; }
+.hellogekko .hg-chip { display: inline-block; font-size: 12px; line-height: 20px; padding: 0 9px; border-radius: 100px; background: #f0f0f1; color: #50575e; white-space: nowrap; }
+.hellogekko .hg-chip.goed { background: #dcfce7; color: #15803d; }
+.hellogekko .hg-chip.let { background: #fef3c7; color: #a16207; }
+.hellogekko .hg-chip.nodig { background: #e0f7fd; color: #0e7490; }
+.hellogekko .hg-chip.proef { background: #f1e9f3; color: #7d5a8a; }
+.hellogekko .hg-schuif { display: inline-flex; align-items: center; gap: 6px; }
+.hellogekko .hg-mist { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 8px 12px; margin: 8px 0; max-width: 900px; }
+.hellogekko .hg-mist ul { margin: 8px 0 4px 18px; list-style: disc; }
+.hellogekko .hg-twee { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.hellogekko .hg-kaart { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 16px; margin-bottom: 16px; }
+.hellogekko .hg-kaart h2 { margin-top: 0; }
+.hellogekko .hg-kop3 { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 16px; }
+.hellogekko .hg-kop3 label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.hellogekko .hg-kop3 input, .hellogekko .hg-kop3 select { font-weight: 400; max-width: none; width: 100%; }
+.hellogekko .hg-letop { margin: 12px 0 0; padding: 8px 12px; background: #fef3c7; border-radius: 4px; color: #6b4a03; }
+.hellogekko .hg-tabelkop, .hellogekko .hg-rij { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.9fr) minmax(0, 0.9fr) 24px; gap: 12px; align-items: center; }
+.hellogekko .hg-tabelkop { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #646970; padding-bottom: 8px; border-bottom: 1px solid #dcdcde; }
+.hellogekko .hg-veld { border-bottom: 1px solid #f0f0f1; padding: 6px 0; }
+.hellogekko .hg-naam { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.hellogekko .hg-naam select { font-family: Consolas, Monaco, monospace; font-size: 13px; width: 100%; max-width: none; }
+.hellogekko .hg-bronvak { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hellogekko .hg-hulp { color: #646970; font-size: 12px; line-height: 16px; }
+.hellogekko .hg-hulp.fout { color: #b32d2e; }
+.hellogekko .hg-bron { display: flex; gap: 6px; min-width: 0; }
+.hellogekko .hg-bron select, .hellogekko .hg-bron input { max-width: none; min-width: 0; flex: 1 1 50%; width: auto; }
+.hellogekko .hg-voorbeeld { color: #646970; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hellogekko .hg-voorbeeld.leeg { color: #996800; font-style: italic; }
+.hellogekko .hg-leeg { margin: 12px 0; }
+.hellogekko .hg-leeg ul { margin: 8px 0 4px 18px; list-style: disc; }
+.hellogekko .hg-weg { font-size: 18px; text-decoration: none; color: #b32d2e; }
+.hellogekko .hg-onder { margin: 6px 0 4px 18px; padding: 4px 0 8px 14px; border-left: 2px solid #c3c4c7; }
+.hellogekko .hg-onder-kop { font-family: Consolas, Monaco, monospace; font-size: 12px; color: #7d5a8a; padding: 2px 0 4px; }
+.hellogekko .hg-knoppen { margin: 12px 0 8px; }
+.hellogekko .hg-alle div { margin-top: 8px; line-height: 2; font-family: Consolas, Monaco, monospace; font-size: 12.5px; }
+.hellogekko .hg-json { background: #1d2327; color: #f0f0f1; padding: 12px 14px; border-radius: 4px; font-size: 12px; line-height: 18px; white-space: pre-wrap; word-break: break-word; max-height: 460px; overflow: auto; }
+@media (max-width: 1100px) { .hellogekko .hg-twee, .hellogekko .hg-kop3 { grid-template-columns: 1fr; } }
+/* Het filter boven de lijst en de status achter de naam van een regel, zoals bij berichten (1.8.1) */
+.hellogekko .hg-filter { float: none; margin: 8px 0; }
+.hellogekko .post-state { font-weight: 600; color: #50575e; }

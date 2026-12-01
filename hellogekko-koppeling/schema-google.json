@@ -1,0 +1,21 @@
+{
+  "bijgewerkt": "2026-11-19",
+  "bron": "https://developers.google.com/search/docs/appearance/structured-data",
+  "soorten": {
+    "Article": { "toont": true, "nodig": [], "aanbevolen": ["headline", "image", "datePublished", "dateModified", "author"], "let_op": "" },
+    "BlogPosting": { "zoals": "Article" },
+    "NewsArticle": { "zoals": "Article" },
+    "Event": { "toont": true, "nodig": ["name", "startDate", "location"], "aanbevolen": ["description", "endDate", "eventStatus", "image", "offers", "organizer", "performer", "previousStartDate"], "let_op": "Google toont alleen evenementen op een echte locatie. Een webinar of ander online evenement krijgt geen resultaat in Google." },
+    "JobPosting": { "toont": true, "nodig": ["title", "description", "datePosted", "hiringOrganization", "jobLocation"], "aanbevolen": ["baseSalary", "employmentType", "validThrough", "identifier", "directApply", "jobLocationType", "applicantLocationRequirements"], "let_op": "" },
+    "LocalBusiness": { "toont": true, "nodig": ["name", "address"], "aanbevolen": ["telephone", "url", "openingHoursSpecification", "geo", "priceRange", "aggregateRating", "review", "image"], "let_op": "" },
+    "Organization": { "toont": true, "nodig": [], "aanbevolen": ["name", "url", "logo", "description", "address", "contactPoint", "email", "telephone", "sameAs", "legalName", "alternateName", "foundingDate", "numberOfEmployees", "vatID"], "let_op": "" },
+    "Product": { "toont": true, "nodig": ["name"], "een_van": ["offers", "review", "aggregateRating"], "aanbevolen": ["image", "description", "offers", "aggregateRating", "review", "brand", "sku"], "let_op": "" },
+    "Person": { "toont": false, "nodig": ["name"], "aanbevolen": ["image", "description", "jobTitle", "sameAs", "worksFor"], "let_op": "Google toont een persoon alleen als hoofdonderwerp van een profielpagina." },
+    "Book": { "toont": false, "nodig": [], "aanbevolen": ["name", "author", "isbn", "datePublished", "image", "description"], "let_op": "Google toont boeken alleen via een aparte aanmelding voor uitgevers en bibliotheken. Deze gegevens helpen wel andere zoekmachines en AI." },
+    "FAQPage": { "toont": false, "nodig": ["mainEntity"], "aanbevolen": [], "let_op": "Google toont veelgestelde vragen sinds 7 mei 2026 niet meer in de zoekresultaten. Deze gegevens helpen wel andere zoekmachines en AI." },
+    "WebPage": { "toont": false, "nodig": [], "aanbevolen": ["name", "description", "datePublished", "dateModified", "primaryImageOfPage"], "let_op": "Google heeft hier geen eigen resultaat voor." },
+    "ItemPage": { "zoals": "WebPage" },
+    "CollectionPage": { "zoals": "WebPage" },
+    "Service": { "toont": false, "nodig": [], "aanbevolen": ["name", "description", "provider", "areaServed", "serviceType", "offers"], "let_op": "Google heeft hier geen eigen resultaat voor. Deze gegevens helpen wel andere zoekmachines en AI." }
+  }
+}

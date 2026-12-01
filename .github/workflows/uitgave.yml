@@ -1,0 +1,19 @@
+name: uitgave
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  uitgave:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - run: scripts/test.sh
+      - run: scripts/uitgave.sh uit
+      - run: gh release create "$GITHUB_REF_NAME" uit/hellogekko-koppeling.zip uit/hellowordpress.json --title "HelloWordPress ${GITHUB_REF_NAME#v}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
