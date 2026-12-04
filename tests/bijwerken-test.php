@@ -1,6 +1,6 @@
 <?php
 /**
- * Bijwerken vanaf GitHub (sinds 2.2), zonder WordPress: het hoofdbestand van de plugin geladen met nagemaakte functies van WordPress.
+ * Bijwerken vanaf mcp.hellogekko.nl (sinds 2.2.1), zonder WordPress: het hoofdbestand van de plugin geladen met nagemaakte functies van WordPress.
  * Wat WordPress te horen krijgt als er een nieuwe versie is, en dat een pakket van een ander adres niets doet.
  * Een fout stopt met code 1.
  */
@@ -25,28 +25,30 @@ $kop = file_get_contents(__DIR__ . '/../hellogekko-koppeling/hellogekko-koppelin
 
 // De kop: de naam die je ziet, de map en de bron
 gelijk(preg_match('/^ \* Plugin Name: HelloWordPress$/m', $kop), 1, 'de plugin heet HelloWordPress');
-gelijk(preg_match('/^ \* Update URI: https:\/\/github\.com\/HelloGekko\/HelloWordPress$/m', $kop), 1, 'WordPress vraagt updates op github.com, niet bij wordpress.org');
+gelijk(preg_match('/^ \* Update URI: https:\/\/mcp\.hellogekko\.nl\/wordpress$/m', $kop), 1, 'WordPress vraagt updates op mcp.hellogekko.nl, niet bij wordpress.org');
 preg_match('/^ \* Version: ([\d.]+)$/m', $kop, $v);
 gelijk($v[1], HELLOGEKKO_KOPPELING_VERSIE, 'de versie in de kop is de versie in de code');
-gelijk(HELLOGEKKO_KOPPELING_BRON, 'https://github.com/HelloGekko/HelloWordPress/releases/latest/download/hellowordpress.json', 'de nieuwste uitgave op GitHub');
-gelijk(isset($GLOBALS['filters']['update_plugins_github.com']), true, 'het filter hoort bij het adres in de kop');
-gelijk(isset($GLOBALS['filters']['update_plugins_ai.hellogekko.nl']), false, 'HelloAI is de bron niet meer');
+gelijk(HELLOGEKKO_KOPPELING_BRON, 'https://mcp.hellogekko.nl/wordpress/plugin.json', 'de nieuwste versie op het eigen adres');
+gelijk(isset($GLOBALS['filters']['update_plugins_mcp.hellogekko.nl']), true, 'het filter hoort bij het adres in de kop');
+gelijk(array(isset($GLOBALS['filters']['update_plugins_ai.hellogekko.nl']), isset($GLOBALS['filters']['update_plugins_github.com'])), array(false, false), 'HelloAI en GitHub zijn de bron niet meer');
 
-// Een nieuwe versie uit de uitgaven van de repository
-$goed = array('naam' => 'HelloWordPress', 'versie' => '2.3.0', 'pakket' => 'https://github.com/HelloGekko/HelloWordPress/releases/download/v2.3.0/hellogekko-koppeling.zip');
+// Een nieuwe versie van het eigen adres
+$goed = array('naam' => 'HelloWordPress', 'versie' => '2.3.0', 'pakket' => 'https://mcp.hellogekko.nl/wordpress/hellogekko-koppeling.zip');
 $geef($goed);
 gelijk(hellogekko_koppeling_nieuwste(), $goed, 'de nieuwste versie met zijn pakket');
 gelijk($GLOBALS['gevraagd'][0], HELLOGEKKO_KOPPELING_BRON, 'gevraagd bij de bron');
-$f = $GLOBALS['filters']['update_plugins_github.com'][0];
+$f = $GLOBALS['filters']['update_plugins_mcp.hellogekko.nl'][0];
 $u = $f(false, array(), $bestand);
 gelijk(array($u['slug'], $u['version'], $u['package']), array('hellogekko-koppeling', '2.3.0', $goed['pakket']), 'WordPress krijgt de map van altijd, de versie en het pakket');
-gelijk($f(false, array(), 'andere-plugin/andere-plugin.php'), false, 'een andere plugin met een adres op github.com blijft zoals hij is');
+gelijk($f(false, array(), 'andere-plugin/andere-plugin.php'), false, 'een andere plugin blijft zoals hij is');
 
 // Wat niets doet
 foreach (array(
     'een pakket van een ander adres' => array('versie' => '9.9.9', 'pakket' => 'https://voorbeeld.nl/hellogekko-koppeling.zip'),
-    'een pakket van een andere repository op GitHub' => array('versie' => '9.9.9', 'pakket' => 'https://github.com/iemand/anders/releases/download/v9/hellogekko-koppeling.zip'),
-    'een pakket dat via puntjes de repository verlaat' => array('versie' => '9.9.9', 'pakket' => 'https://github.com/HelloGekko/HelloWordPress/releases/download/../../../iemand/x.zip'),
+    'een pakket van GitHub, de bron van 2.2.0' => array('versie' => '9.9.9', 'pakket' => 'https://github.com/HelloGekko/HelloWordPress/releases/download/v9.9.9/hellogekko-koppeling.zip'),
+    'een pakket van een adres dat erop lijkt' => array('versie' => '9.9.9', 'pakket' => 'https://mcp.hellogekko.nl.voorbeeld.nl/wordpress/hellogekko-koppeling.zip'),
+    'een pakket van een andere ingang op hetzelfde adres' => array('versie' => '9.9.9', 'pakket' => 'https://mcp.hellogekko.nl/iets-anders/hellogekko-koppeling.zip'),
+    'een pakket dat via puntjes de map verlaat' => array('versie' => '9.9.9', 'pakket' => 'https://mcp.hellogekko.nl/wordpress/../iets-anders/x.zip'),
     'het oude adres van HelloAI' => array('versie' => '9.9.9', 'pakket' => 'https://ai.hellogekko.nl/api/plugins/wordpress/hellogekko-koppeling.zip'),
     'een versie die geen versie is' => array('versie' => '2.3.0<script>', 'pakket' => $goed['pakket']),
     'geen pakket' => array('versie' => '2.3.0'),

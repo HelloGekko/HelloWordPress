@@ -19,7 +19,9 @@ Download `hellogekko-koppeling.zip` bij de nieuwste uitgave, en zet hem in WordP
 
 ## Bijwerken
 
-Elke site vraagt twee keer per dag bij de nieuwste uitgave in deze repository op of er een nieuwe versie is, en zet die er zelf op. Onder HelloGekko, Bijwerken in WordPress kan het ook met een knop.
+Elke site vraagt twee keer per dag op of er een nieuwe versie is, en zet die er zelf op. Onder HelloGekko, Bijwerken in WordPress kan het ook met een knop.
+
+Tot en met 2.2.0 vraagt een site dat bij de nieuwste uitgave in deze repository. Vanaf 2.2.1 vraagt hij het bij `mcp.hellogekko.nl`. Versie 2.2.1 is de laatste uitgave hier: hij zet elke site over naar dat adres.
 
 ## Ontwikkelen
 

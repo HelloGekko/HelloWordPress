@@ -3,10 +3,10 @@
  * Plugin Name: HelloWordPress
  * Plugin URI: https://hellogekko.nl
  * Description: De plugin van HelloGekko die ook je WordPress-website verder brengt dan verwacht. HelloGekko houdt hiermee je vindbaarheid en je teksten bij: titels en omschrijvingen voor Google, verbeteringen in de tekst en gegevens voor zoekmachines. Er verandert pas iets na akkoord van iemand bij HelloGekko, en elke wijziging kan terug.
- * Version: 2.2.0
+ * Version: 2.2.1
  * Author: HelloGekko
  * Author URI: https://hellogekko.nl
- * Update URI: https://github.com/HelloGekko/HelloWordPress
+ * Update URI: https://mcp.hellogekko.nl/wordpress
  * License: GPL-2.0-or-later
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -14,7 +14,7 @@
 
 if (!defined('ABSPATH')) { exit; }
 
-define('HELLOGEKKO_KOPPELING_VERSIE', '2.2.0');
+define('HELLOGEKKO_KOPPELING_VERSIE', '2.2.1');
 
 // Structured data (sinds 1.3): de regels en het bouwen in schema.php, het scherm in WordPress en de adressen in schema-beheer.php.
 // Ontbreekt een van de twee (een pakket dat niet heel aankwam), dan laden we ze niet: de rest van de plugin en de site blijven werken.
@@ -67,14 +67,14 @@ add_action('admin_post_hellogekko_instellingen', function () {
 
 /**
  * Bijwerken zonder zip (sinds 1.2): WordPress vraagt de nieuwste versie op, toont hem bij Plugins en zet hem er zelf op.
- * Sinds 2.2 komt de nieuwste versie van GitHub, uit de openbare repository HelloGekko/HelloWordPress: elke uitgave daar heeft een
- * bestand hellowordpress.json met { versie, pakket } en het pakket zelf. Tot en met 2.1 kwam hij van HelloAI.
- * WordPress roept dit filter aan voor een plugin met een Update URI op github.com (de kop van dit bestand). Het pakket moet uit de
- * uitgaven van die repository komen, anders gebeurt er niets. Lukt het ophalen niet, dan gebeurt er ook niets.
+ * Sinds 2.2.1 komt de nieuwste versie van mcp.hellogekko.nl, het eigen adres van HelloGekko: plugin.json zegt { versie, pakket }
+ * en het pakket staat ernaast. Tot en met 2.1 kwam hij van HelloAI, in 2.2.0 uit de uitgaven van een repository op GitHub.
+ * WordPress roept dit filter aan voor een plugin met een Update URI op mcp.hellogekko.nl (de kop van dit bestand). Het pakket moet
+ * van datzelfde adres komen, anders gebeurt er niets. Lukt het ophalen niet, dan gebeurt er ook niets.
  * De twee adressen zijn alleen voor een proefopstelling te overschrijven, in wp-config.php.
  */
-if (!defined('HELLOGEKKO_KOPPELING_BRON')) { define('HELLOGEKKO_KOPPELING_BRON', 'https://github.com/HelloGekko/HelloWordPress/releases/latest/download/hellowordpress.json'); }
-if (!defined('HELLOGEKKO_KOPPELING_PAKKET')) { define('HELLOGEKKO_KOPPELING_PAKKET', 'https://github.com/HelloGekko/HelloWordPress/releases/download/'); } // hier moet het adres van het pakket mee beginnen
+if (!defined('HELLOGEKKO_KOPPELING_BRON')) { define('HELLOGEKKO_KOPPELING_BRON', 'https://mcp.hellogekko.nl/wordpress/plugin.json'); }
+if (!defined('HELLOGEKKO_KOPPELING_PAKKET')) { define('HELLOGEKKO_KOPPELING_PAKKET', 'https://mcp.hellogekko.nl/wordpress/'); } // hier moet het adres van het pakket mee beginnen
 
 function hellogekko_koppeling_nieuwste() {
     $antwoord = wp_remote_get(HELLOGEKKO_KOPPELING_BRON, array('timeout' => 10, 'headers' => array('Accept' => 'application/json')));
@@ -82,11 +82,11 @@ function hellogekko_koppeling_nieuwste() {
     $j = json_decode(wp_remote_retrieve_body($antwoord), true);
     if (!is_array($j) || empty($j['versie']) || empty($j['pakket']) || !is_string($j['versie']) || !is_string($j['pakket'])) { return null; }
     if (!preg_match('/^\\d+(\\.\\d+){1,3}$/', $j['versie'])) { return null; }
-    if (strpos($j['pakket'], HELLOGEKKO_KOPPELING_PAKKET) !== 0 || strpos($j['pakket'], '..') !== false) { return null; } // het pakket komt uit de uitgaven van HelloGekko/HelloWordPress, of er gebeurt niets
+    if (strpos($j['pakket'], HELLOGEKKO_KOPPELING_PAKKET) !== 0 || strpos($j['pakket'], '..') !== false) { return null; } // het pakket komt van mcp.hellogekko.nl/wordpress, of er gebeurt niets
     return $j;
 }
 
-add_filter('update_plugins_github.com', function ($update, $plugin_data, $plugin_file) {
+add_filter('update_plugins_mcp.hellogekko.nl', function ($update, $plugin_data, $plugin_file) {
     if ($plugin_file !== plugin_basename(__FILE__)) { return $update; }
     $j = hellogekko_koppeling_nieuwste();
     if (!$j) { return $update; }
